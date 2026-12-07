@@ -209,6 +209,7 @@
 <script>
 /* ═══ 이 블록만 수정하시면 전체 화면에 반영됩니다 ═══
    full.id     : 본편 영상 ID (youtu.be/뒤 11자리)  — 비워두면 '링크 준비중'으로 표시
+   full.kicker : 본편 카드 위 문구 (생략하면 '본편 보기')
    shorts      : { id, title } 순서대로. 비우면 '숏츠 공개 예정'으로 표시            */
 const SERIES = [
   {
@@ -256,12 +257,14 @@ const SERIES = [
     ]
   },
   {
-    ep:5, name:"인출기투자 편", partial:true,
-    full:{ id:"SfxwOL6FCxU", title:"국민연금 공백기와 은퇴자산 인출 전략",
+    ep:5, name:"인출기투자 편",
+    full:{ id:"feDlmDm3ANg", kicker:"완전판 보기", title:"보증형 실적배당보험으로 더 든든한 은퇴 설계",
            note:"\u201c월급이 끊긴 뒤, 생활비는 어떤 돈부터 써야 할까?\u201d" },
     shorts:[
       { id:"GU0JuHF7dMk", title:"은퇴자라면 꼭 알아야 할 3가지 투자 위험" },
-      { id:"T6C67-Oo_ss", title:"IRP 계좌 여러 개라면? 이렇게 2개로 정리하세요" }
+      { id:"T6C67-Oo_ss", title:"IRP 계좌 여러 개라면? 이렇게 2개로 정리하세요" },
+      { id:"l5NtnY8p70g", title:"투자도 하고 연금액도 지키는 방법이 있다?" },
+      { id:"lXty50-RlxI", title:"최고의 연금상품? 하나만 고를 필요 없습니다" }
     ]
   }
 ];
@@ -284,7 +287,7 @@ main.innerHTML = SERIES.map(s => {
         <span class="play">${PLAY}</span>
       </div>
       <div class="txt">
-        <div class="kicker">본편 보기</div>
+        <div class="kicker">${s.full.kicker || "본편 보기"}</div>
         <h3>${s.full.title}</h3>
         ${s.full.note ? `<p>${s.full.note}</p>` : ""}
       </div>
