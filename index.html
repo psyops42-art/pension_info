@@ -282,6 +282,7 @@ main.innerHTML = SERIES.map(s => {
     <a class="full" href="${watchUrl(s.full.id)}" target="_blank" rel="noopener">
       <div class="shot">
         <img src="https://i.ytimg.com/vi/${s.full.id}/maxresdefault.jpg"
+             onload="if(this.naturalWidth<=120 &amp;&amp; !this.dataset.fb){this.dataset.fb=1;this.src='https://i.ytimg.com/vi/${s.full.id}/hqdefault.jpg'}"
              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${s.full.id}/hqdefault.jpg'"
              alt="" loading="lazy">
         <span class="play">${PLAY}</span>
@@ -299,6 +300,7 @@ main.innerHTML = SERIES.map(s => {
         <a class="thumb" href="${shortsUrl(v.id)}" target="_blank" rel="noopener" aria-label="${v.title} 보기">
           <span class="no">EP.${i+1}</span>
           <img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg"
+               onload="if(this.naturalWidth<=120 &amp;&amp; !this.dataset.fb){this.dataset.fb=1;this.src='https://i.ytimg.com/vi/${v.id}/oar2.jpg'}"
                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"
                alt="" loading="lazy">
           <span class="play">${PLAY}</span>
